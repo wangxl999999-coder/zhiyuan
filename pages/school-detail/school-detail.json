@@ -1,4 +1,5 @@
 {
   "navigationBarTitleText": "院校详情",
-  "navigationStyle": "custom"
+  "navigationBarBackgroundColor": "#4A6CF7",
+  "navigationBarTextStyle": "white"
 }
