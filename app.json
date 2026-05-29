@@ -1,0 +1,61 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/recommend/recommend",
+    "pages/mode-fill/mode-fill",
+    "pages/filter/filter",
+    "pages/data-query/data-query",
+    "pages/assessment/assessment",
+    "pages/major-detail/major-detail",
+    "pages/simulate/simulate",
+    "pages/consultant/consultant",
+    "pages/favorites/favorites",
+    "pages/school-detail/school-detail"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4A6CF7",
+    "navigationBarTitleText": "智愿通",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4A6CF7",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/tab-home.png",
+        "selectedIconPath": "assets/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/recommend/recommend",
+        "text": "智能推荐",
+        "iconPath": "assets/tab-recommend.png",
+        "selectedIconPath": "assets/tab-recommend-active.png"
+      },
+      {
+        "pagePath": "pages/simulate/simulate",
+        "text": "模拟填报",
+        "iconPath": "assets/tab-simulate.png",
+        "selectedIconPath": "assets/tab-simulate-active.png"
+      },
+      {
+        "pagePath": "pages/favorites/favorites",
+        "text": "收藏",
+        "iconPath": "assets/tab-fav.png",
+        "selectedIconPath": "assets/tab-fav-active.png"
+      },
+      {
+        "pagePath": "pages/consultant/consultant",
+        "text": "咨询",
+        "iconPath": "assets/tab-consult.png",
+        "selectedIconPath": "assets/tab-consult-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

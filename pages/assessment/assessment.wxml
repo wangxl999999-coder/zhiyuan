@@ -1,0 +1,107 @@
+<view class="page">
+  <view class="intro-view" wx:if="{{step === 'intro'}}">
+    <text class="intro-icon">🧠</text>
+    <text class="intro-title">霍兰德职业兴趣测试</text>
+    <text class="intro-desc">通过30道测试题，了解你的职业兴趣类型，生成性格画像，为你推荐最适合的专业方向。</text>
+    <view class="intro-types">
+      <view class="intro-type-item">
+        <text class="intro-type-code">R</text>
+        <text class="intro-type-name">现实型</text>
+      </view>
+      <view class="intro-type-item">
+        <text class="intro-type-code">I</text>
+        <text class="intro-type-name">研究型</text>
+      </view>
+      <view class="intro-type-item">
+        <text class="intro-type-code">A</text>
+        <text class="intro-type-name">艺术型</text>
+      </view>
+      <view class="intro-type-item">
+        <text class="intro-type-code">S</text>
+        <text class="intro-type-name">社会型</text>
+      </view>
+      <view class="intro-type-item">
+        <text class="intro-type-code">E</text>
+        <text class="intro-type-name">企业型</text>
+      </view>
+      <view class="intro-type-item">
+        <text class="intro-type-code">C</text>
+        <text class="intro-type-name">常规型</text>
+      </view>
+    </view>
+    <button class="btn-primary" style="width:400rpx;margin-top:40rpx;" bindtap="startTest">开始测试</button>
+  </view>
+
+  <view class="test-view" wx:if="{{step === 'test'}}">
+    <view class="progress-bar">
+      <view class="progress-inner" style="width: {{progress}}%"></view>
+    </view>
+    <view class="progress-info">
+      <text class="text-sm text-gray">{{currentIndex + 1}} / {{questions.length}}</text>
+    </view>
+
+    <view class="question-card card">
+      <text class="question-text">{{currentQuestion.text}}</text>
+      <view class="answer-options mt-30">
+        <view class="answer-option {{currentAnswer === 2 ? 'option-active' : ''}}" bindtap="selectAnswer" data-score="2">
+          <text class="answer-label">非常符合</text>
+          <text class="answer-value">2分</text>
+        </view>
+        <view class="answer-option {{currentAnswer === 1 ? 'option-active' : ''}}" bindtap="selectAnswer" data-score="1">
+          <text class="answer-label">比较符合</text>
+          <text class="answer-value">1分</text>
+        </view>
+        <view class="answer-option {{currentAnswer === 0 ? 'option-active' : ''}}" bindtap="selectAnswer" data-score="0">
+          <text class="answer-label">不太符合</text>
+          <text class="answer-value">0分</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="test-actions">
+      <button class="btn-secondary" bindtap="prevQuestion" disabled="{{currentIndex === 0}}">上一题</button>
+      <button class="btn-primary" bindtap="nextQuestion" style="flex:2;">
+        {{currentIndex === questions.length - 1 ? '提交测试' : '下一题'}}
+      </button>
+    </view>
+  </view>
+
+  <view class="result-view" wx:if="{{step === 'result'}}">
+    <view class="result-header">
+      <text class="result-icon">🎉</text>
+      <text class="result-title">你的性格画像</text>
+      <text class="result-code">{{result.topCode}}</text>
+      <text class="result-type">{{result.typeName}}</text>
+    </view>
+
+    <view class="result-desc card">
+      <text class="result-desc-text">{{result.typeDesc}}</text>
+    </view>
+
+    <view class="section-title">六维雷达图</view>
+    <view class="radar-chart card">
+      <view class="radar-row" wx:for="{{result.allTypes}}" wx:key="code">
+        <text class="radar-label">{{item.code}}</text>
+        <view class="radar-bar-bg">
+          <view class="radar-bar-fill" style="width: {{item.score / maxScore * 100}}%; background: {{item.code === result.primaryType ? '#4A6CF7' : '#c8d6e5'}};"></view>
+        </view>
+        <text class="radar-score">{{item.score}}</text>
+      </view>
+    </view>
+
+    <view class="section-title mt-30">推荐专业</view>
+    <view class="major-list">
+      <view class="major-card card" wx:for="{{result.matchedMajors}}" wx:key="id" bindtap="goMajorDetail" data-id="{{item.id}}">
+        <view class="flex-between">
+          <view class="flex-column">
+            <text class="major-name">{{item.name}}</text>
+            <text class="text-sm text-gray mt-10">{{item.subCategory}} · {{item.category}}</text>
+          </view>
+          <text class="tool-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <button class="btn-secondary mt-30" bindtap="retakeTest">重新测试</button>
+  </view>
+</view>

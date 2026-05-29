@@ -1,0 +1,118 @@
+<view class="page">
+  <view class="mode-tabs">
+    <view class="mode-tab {{mode === 'school' ? 'mode-tab-active' : ''}}" bindtap="switchMode" data-mode="school">
+      <text class="mode-tab-icon">🏫</text>
+      <text class="mode-tab-name">院校优先</text>
+      <text class="mode-tab-desc">选好学校再挑专业</text>
+    </view>
+    <view class="mode-tab {{mode === 'major' ? 'mode-tab-active' : ''}}" bindtap="switchMode" data-mode="major">
+      <text class="mode-tab-icon">📚</text>
+      <text class="mode-tab-name">专业优先</text>
+      <text class="mode-tab-desc">选好专业再找学校</text>
+    </view>
+    <view class="mode-tab {{mode === 'attr' ? 'mode-tab-active' : ''}}" bindtap="switchMode" data-mode="attr">
+      <text class="mode-tab-icon">🏷️</text>
+      <text class="mode-tab-name">院校属性</text>
+      <text class="mode-tab-desc">985/211/省属筛选</text>
+    </view>
+  </view>
+
+  <view class="container">
+    <view wx:if="{{mode === 'school'}}">
+      <view class="section-title">选择院校层次</view>
+      <view class="attr-grid">
+        <view class="attr-item {{schoolLevel === '985' ? 'attr-active' : ''}}" bindtap="selectSchoolLevel" data-val="985">
+          <text>985</text>
+        </view>
+        <view class="attr-item {{schoolLevel === '211' ? 'attr-active' : ''}}" bindtap="selectSchoolLevel" data-val="211">
+          <text>211</text>
+        </view>
+        <view class="attr-item {{schoolLevel === '省属' ? 'attr-active' : ''}}" bindtap="selectSchoolLevel" data-val="省属">
+          <text>省属重点</text>
+        </view>
+        <view class="attr-item {{schoolLevel === '' ? 'attr-active' : ''}}" bindtap="selectSchoolLevel" data-val="">
+          <text>不限</text>
+        </view>
+      </view>
+      <view class="section-title mt-30">推荐院校</view>
+      <view class="result-list">
+        <view class="result-card card" wx:for="{{schoolResults}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+          <view class="flex-between">
+            <view class="flex-row">
+              <text class="r-logo">{{item.logo}}</text>
+              <view class="flex-column">
+                <text class="r-name">{{item.name}}</text>
+                <view class="mt-10">
+                  <text class="tag tag-blue">{{item.type}}</text>
+                  <text class="tag tag-green">{{item.level}}</text>
+                </view>
+              </view>
+            </view>
+            <text class="tool-arrow">›</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{mode === 'major'}}">
+      <view class="section-title">选择专业大类</view>
+      <view class="attr-grid">
+        <view class="attr-item {{selectedCategory === item ? 'attr-active' : ''}}" wx:for="{{categories}}" wx:key="*this" bindtap="selectCategory" data-val="{{item}}">
+          <text>{{item}}</text>
+        </view>
+      </view>
+      <view class="section-title mt-30">匹配专业</view>
+      <view class="result-list">
+        <view class="result-card card" wx:for="{{majorResults}}" wx:key="id" bindtap="goMajorDetail" data-id="{{item.id}}">
+          <view class="flex-between">
+            <view class="flex-column">
+              <text class="r-name">{{item.name}}</text>
+              <text class="text-sm text-gray mt-10">{{item.subCategory}} · {{item.category}}</text>
+            </view>
+            <text class="tool-arrow">›</text>
+          </view>
+          <text class="text-sm text-gray mt-10">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{mode === 'attr'}}">
+      <view class="section-title">院校属性筛选</view>
+      <view class="attr-grid">
+        <view class="attr-item {{attrFilter === '985' ? 'attr-active' : ''}}" bindtap="selectAttr" data-val="985">
+          <text>985</text>
+        </view>
+        <view class="attr-item {{attrFilter === '211' ? 'attr-active' : ''}}" bindtap="selectAttr" data-val="211">
+          <text>211</text>
+        </view>
+        <view class="attr-item {{attrFilter === '省属' ? 'attr-active' : ''}}" bindtap="selectAttr" data-val="省属">
+          <text>省属</text>
+        </view>
+      </view>
+      <view class="section-title mt-20">院校类型</view>
+      <view class="attr-grid">
+        <view class="attr-item {{catFilter === item ? 'attr-active' : ''}}" wx:for="{{schoolCategories}}" wx:key="*this" bindtap="selectCatFilter" data-val="{{item}}">
+          <text>{{item}}</text>
+        </view>
+      </view>
+      <view class="section-title mt-30">筛选结果</view>
+      <view class="result-list">
+        <view class="result-card card" wx:for="{{attrResults}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+          <view class="flex-between">
+            <view class="flex-row">
+              <text class="r-logo">{{item.logo}}</text>
+              <view class="flex-column">
+                <text class="r-name">{{item.name}}</text>
+                <view class="mt-10">
+                  <text class="tag tag-blue">{{item.type}}</text>
+                  <text class="tag tag-green">{{item.categories.join('、')}}</text>
+                </view>
+              </view>
+            </view>
+            <text class="tool-arrow">›</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

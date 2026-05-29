@@ -1,0 +1,82 @@
+.page {
+  background: #f5f6fa;
+  min-height: 100vh;
+}
+
+.filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx;
+  background: #fff;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.filter-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.filter-reset {
+  font-size: 28rpx;
+  color: #4A6CF7;
+}
+
+.attr-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.attr-item {
+  padding: 12rpx 24rpx;
+  border-radius: 10rpx;
+  background: #fff;
+  font-size: 24rpx;
+  color: #666;
+  border: 2rpx solid #e8e8e8;
+}
+
+.attr-active {
+  background: rgba(74, 108, 247, 0.1);
+  color: #4A6CF7;
+  border-color: #4A6CF7;
+  font-weight: 600;
+}
+
+.tuition-range {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.tuition-input {
+  flex: 1;
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  border: 2rpx solid #e8e8e8;
+}
+
+.tuition-divider {
+  color: #ccc;
+  font-size: 28rpx;
+}
+
+.r-logo {
+  font-size: 44rpx;
+  margin-right: 16rpx;
+}
+
+.r-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.empty-result {
+  text-align: center;
+  padding: 60rpx 0;
+}

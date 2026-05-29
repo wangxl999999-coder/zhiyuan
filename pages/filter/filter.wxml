@@ -1,0 +1,65 @@
+<view class="page">
+  <view class="filter-header">
+    <text class="filter-title">条件筛选</text>
+    <text class="filter-reset" bindtap="resetFilter">重置</text>
+  </view>
+
+  <view class="container">
+    <view class="section-title">地理位置</view>
+    <view class="attr-grid">
+      <view class="attr-item {{selectedProvince === item ? 'attr-active' : ''}}" wx:for="{{provinces}}" wx:key="*this" bindtap="selectProvince" data-val="{{item}}">
+        <text>{{item}}</text>
+      </view>
+    </view>
+
+    <view class="section-title mt-30">院校属性</view>
+    <view class="attr-grid">
+      <view class="attr-item {{selectedType === item ? 'attr-active' : ''}}" wx:for="{{schoolTypes}}" wx:key="*this" bindtap="selectType" data-val="{{item}}">
+        <text>{{item}}</text>
+      </view>
+    </view>
+
+    <view class="section-title mt-30">院校类型</view>
+    <view class="attr-grid">
+      <view class="attr-item {{selectedCategory === item ? 'attr-active' : ''}}" wx:for="{{categories}}" wx:key="*this" bindtap="selectCategory" data-val="{{item}}">
+        <text>{{item}}</text>
+      </view>
+    </view>
+
+    <view class="section-title mt-30">学费范围（元/年）</view>
+    <view class="tuition-range">
+      <input class="tuition-input" type="number" placeholder="最低" value="{{tuitionMin}}" bindinput="onTuitionMin" />
+      <text class="tuition-divider">—</text>
+      <input class="tuition-input" type="number" placeholder="最高" value="{{tuitionMax}}" bindinput="onTuitionMax" />
+    </view>
+
+    <button class="btn-primary mt-30" bindtap="doFilter">筛选院校 ({{resultCount}})</button>
+
+    <view class="section-title mt-30">筛选结果</view>
+    <view class="result-list">
+      <view class="result-card card" wx:for="{{results}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="flex-between">
+          <view class="flex-row">
+            <text class="r-logo">{{item.logo}}</text>
+            <view class="flex-column">
+              <text class="r-name">{{item.name}}</text>
+              <view class="mt-10">
+                <text class="tag tag-blue">{{item.type}}</text>
+                <text class="tag tag-green">{{item.province}}</text>
+                <text class="tag tag-orange">{{item.categories.join('、')}}</text>
+              </view>
+            </view>
+          </view>
+          <text class="tool-arrow">›</text>
+        </view>
+        <view class="mt-10">
+          <text class="text-xs text-gray">学费：{{item.tuition[0]}}-{{item.tuition[1]}} 元/年</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-result" wx:if="{{results.length === 0}}">
+      <text class="text-gray">暂无匹配院校，请调整筛选条件</text>
+    </view>
+  </view>
+</view>

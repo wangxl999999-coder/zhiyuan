@@ -1,0 +1,157 @@
+.page {
+  background: #f5f6fa;
+  min-height: 100vh;
+  padding-bottom: 120rpx;
+}
+
+.score-bar {
+  background: linear-gradient(135deg, #4A6CF7, #6C5CE7);
+  padding: 24rpx 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.score-bar-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.score-bar-label {
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.score-bar-diff {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 24rpx;
+  margin-top: 4rpx;
+}
+
+.score-bar-edit {
+  color: #fff;
+  font-size: 26rpx;
+  padding: 8rpx 24rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.5);
+  border-radius: 24rpx;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 160rpx 0;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #999;
+}
+
+.tab-row {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 20rpx 0;
+  border-radius: 16rpx;
+  background: #fff;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  transition: all 0.3s;
+}
+
+.tab-active {
+  background: linear-gradient(135deg, #ff4757, #ff6b81);
+  box-shadow: 0 4rpx 16rpx rgba(255, 71, 87, 0.3);
+}
+
+.tab-stable {
+  background: linear-gradient(135deg, #4A6CF7, #6C5CE7);
+  box-shadow: 0 4rpx 16rpx rgba(74, 108, 247, 0.3);
+}
+
+.tab-safe {
+  background: linear-gradient(135deg, #2ed573, #7bed9f);
+  box-shadow: 0 4rpx 16rpx rgba(46, 213, 115, 0.3);
+}
+
+.tab-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.tab-active .tab-text {
+  color: #fff;
+}
+
+.tab-count {
+  font-size: 22rpx;
+  background: rgba(0, 0, 0, 0.1);
+  color: #666;
+  padding: 2rpx 12rpx;
+  border-radius: 16rpx;
+}
+
+.tab-active .tab-count {
+  background: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+.tab-desc {
+  padding: 16rpx 24rpx;
+  background: rgba(74, 108, 247, 0.08);
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+  font-size: 24rpx;
+  color: #4A6CF7;
+}
+
+.school-card {
+  position: relative;
+}
+
+.school-logo {
+  font-size: 48rpx;
+  margin-right: 20rpx;
+}
+
+.school-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.fav-btn {
+  padding: 12rpx;
+  font-size: 36rpx;
+}
+
+.prob-section {
+  background: #f9f9fb;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+}
+
+.bar-green { background: linear-gradient(90deg, #2ed573, #7bed9f); }
+.bar-blue { background: linear-gradient(90deg, #4A6CF7, #6C5CE7); }
+.bar-red { background: linear-gradient(90deg, #ff4757, #ff6b81); }
+
+.school-footer {
+  display: flex;
+  justify-content: space-between;
+}

@@ -1,0 +1,73 @@
+.page {
+  background: #f5f6fa;
+  min-height: 100vh;
+  padding-bottom: 120rpx;
+}
+
+.tab-row {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.fav-tab {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  border-radius: 16rpx;
+  background: #fff;
+  font-size: 28rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+.fav-tab-active {
+  background: #4A6CF7;
+  color: #fff;
+  font-weight: 600;
+}
+
+.fav-logo {
+  font-size: 44rpx;
+  margin-right: 16rpx;
+}
+
+.fav-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.fav-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.fav-action-btn {
+  font-size: 24rpx;
+  color: #ff4757;
+  padding: 8rpx 20rpx;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 16rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #999;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: #ccc;
+  margin-top: 8rpx;
+}

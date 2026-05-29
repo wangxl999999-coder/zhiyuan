@@ -1,0 +1,62 @@
+<view class="page">
+  <view class="container">
+    <view class="tab-row">
+      <view class="fav-tab {{activeTab === 'school' ? 'fav-tab-active' : ''}}" bindtap="switchTab" data-tab="school">
+        <text>收藏院校 ({{schools.length}})</text>
+      </view>
+      <view class="fav-tab {{activeTab === 'major' ? 'fav-tab-active' : ''}}" bindtap="switchTab" data-tab="major">
+        <text>收藏专业 ({{majors.length}})</text>
+      </view>
+    </view>
+
+    <view wx:if="{{activeTab === 'school'}}">
+      <view class="fav-list" wx:if="{{schools.length > 0}}">
+        <view class="fav-card card" wx:for="{{schools}}" wx:key="id">
+          <view class="flex-between" bindtap="goDetail" data-id="{{item.id}}">
+            <view class="flex-row">
+              <text class="fav-logo">{{item.logo}}</text>
+              <view class="flex-column">
+                <text class="fav-name">{{item.name}}</text>
+                <view class="mt-10">
+                  <text class="tag tag-blue">{{item.type}}</text>
+                  <text class="tag tag-green">{{item.province}}</text>
+                </view>
+              </view>
+            </view>
+            <text class="tool-arrow">›</text>
+          </view>
+          <view class="fav-actions mt-20">
+            <text class="fav-action-btn" catchtap="removeSchool" data-id="{{item.id}}">💔 取消收藏</text>
+          </view>
+        </view>
+      </view>
+      <view class="empty-state" wx:else>
+        <text class="empty-icon">📋</text>
+        <text class="empty-text">还没有收藏院校</text>
+        <text class="empty-hint">在推荐页点击 ❤️ 即可收藏</text>
+      </view>
+    </view>
+
+    <view wx:if="{{activeTab === 'major'}}">
+      <view class="fav-list" wx:if="{{majors.length > 0}}">
+        <view class="fav-card card" wx:for="{{majors}}" wx:key="id">
+          <view class="flex-between" bindtap="goMajorDetail" data-id="{{item.id}}">
+            <view class="flex-column">
+              <text class="fav-name">{{item.name}}</text>
+              <text class="text-sm text-gray mt-10">{{item.subCategory}} · {{item.category}}</text>
+            </view>
+            <text class="tool-arrow">›</text>
+          </view>
+          <view class="fav-actions mt-20">
+            <text class="fav-action-btn" catchtap="removeMajor" data-id="{{item.id}}">💔 取消收藏</text>
+          </view>
+        </view>
+      </view>
+      <view class="empty-state" wx:else>
+        <text class="empty-icon">📋</text>
+        <text class="empty-text">还没有收藏专业</text>
+        <text class="empty-hint">在专业解读页点击 ❤️ 即可收藏</text>
+      </view>
+    </view>
+  </view>
+</view>

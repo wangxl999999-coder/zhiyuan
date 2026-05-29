@@ -1,0 +1,68 @@
+<view class="page">
+  <view class="container">
+    <view class="section-title">专业解读</view>
+    <text class="section-sub">🎬 短视频带你了解每个专业</text>
+
+    <view class="search-box card">
+      <input class="search-input" placeholder="搜索专业名称" value="{{keyword}}" bindinput="onSearch" bindconfirm="doSearch" />
+      <text class="search-icon" bindtap="doSearch">🔍</text>
+    </view>
+
+    <view class="category-tabs">
+      <view class="cat-tab {{activeCat === '' ? 'cat-active' : ''}}" bindtap="selectCat" data-val="">
+        <text>全部</text>
+      </view>
+      <view class="cat-tab {{activeCat === item ? 'cat-active' : ''}}" wx:for="{{categories}}" wx:key="*this" bindtap="selectCat" data-val="{{item}}">
+        <text>{{item}}</text>
+      </view>
+    </view>
+
+    <view class="video-list">
+      <view class="video-card card" wx:for="{{filteredMajors}}" wx:key="id" bindtap="playVideo" data-id="{{item.id}}">
+        <view class="video-cover">
+          <text class="video-cover-icon">{{item.videoCover}}</text>
+          <view class="video-play-btn">▶</view>
+        </view>
+        <view class="video-info">
+          <text class="video-title">{{item.name}}</text>
+          <text class="video-sub">{{item.subCategory}} · {{item.category}}</text>
+          <text class="video-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="video-modal" wx:if="{{showVideo}}" bindtap="closeVideo">
+    <view class="video-modal-content" catchtap="">
+      <view class="video-player">
+        <text class="video-player-icon">{{currentMajor.videoCover}}</text>
+        <text class="video-player-name">{{currentMajor.name}}</text>
+        <view class="video-controls">
+          <text class="vc-btn">⏮</text>
+          <text class="vc-btn vc-play">⏸</text>
+          <text class="vc-btn">⏭</text>
+        </view>
+        <view class="video-progress">
+          <view class="video-progress-bar">
+            <view class="video-progress-fill" style="width:35%"></view>
+          </view>
+          <text class="video-time">1:12 / 3:20</text>
+        </view>
+      </view>
+      <view class="video-detail">
+        <view class="video-detail-section">
+          <text class="vds-title">📖 学什么</text>
+          <text class="vds-text">{{currentMajor.desc}}，课程涵盖理论基础与实践技能，培养专业领域的系统化思维和解决实际问题的能力。</text>
+        </view>
+        <view class="video-detail-section">
+          <text class="vds-title">💼 毕业后做什么</text>
+          <text class="vds-text">可在相关行业企业、科研院所、政府机关从事技术研发、项目管理、产品设计等工作，就业方向广阔。</text>
+        </view>
+        <view class="video-detail-section">
+          <text class="vds-title">🎯 适合人群</text>
+          <text class="vds-text">霍兰德代码 {{currentMajor.hollandCode}}，适合对{{currentMajor.category}}领域有兴趣、逻辑思维强、善于分析的同学。</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

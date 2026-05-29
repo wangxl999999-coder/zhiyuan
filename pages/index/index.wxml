@@ -1,0 +1,114 @@
+<view class="page">
+  <view class="header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <text class="app-name">智愿通</text>
+      <text class="app-slogan">科学填报 · 智启未来</text>
+      <view class="score-input-area card" wx:if="{{!hasScore}}">
+        <view class="input-row">
+          <picker class="picker" bindchange="onProvinceChange" value="{{provinceIndex}}" range="{{provinces}}">
+            <view class="picker-value">{{provinces[provinceIndex]}} ▾</view>
+          </picker>
+          <picker class="picker" bindchange="onSubjectChange" value="{{subjectIndex}}" range="{{subjects}}">
+            <view class="picker-value">{{subjects[subjectIndex]}} ▾</view>
+          </picker>
+        </view>
+        <view class="input-row mt-20">
+          <input class="score-input" type="number" placeholder="输入高考分数" value="{{score}}" bindinput="onScoreInput" />
+          <input class="score-input" type="number" placeholder="输入全省位次(选填)" value="{{rank}}" bindinput="onRankInput" />
+        </view>
+        <button class="btn-primary mt-20" bindtap="onStart">开始智能填报</button>
+      </view>
+      <view class="score-info card" wx:if="{{hasScore}}" bindtap="onEditScore">
+        <view class="flex-between">
+          <view>
+            <text class="text-bold">{{provinces[provinceIndex]}} {{subjects[subjectIndex]}}</text>
+            <text class="text-primary text-bold score-number">{{score}}分</text>
+          </view>
+          <text class="text-gray text-sm">点击修改 ›</text>
+        </view>
+        <view class="score-tag-row mt-10">
+          <text class="tag tag-blue">超一本线 {{scoreDiff}} 分</text>
+          <text class="tag tag-green">位次 {{rank || '未填写'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="container">
+    <view class="section-title">核心功能</view>
+    <view class="feature-grid">
+      <view class="feature-item" bindtap="goRecommend">
+        <view class="feature-icon feature-icon-blue">🎯</view>
+        <text class="feature-name">冲稳保推荐</text>
+        <text class="feature-desc">一键智能填报</text>
+      </view>
+      <view class="feature-item" bindtap="goModeFill">
+        <view class="feature-icon feature-icon-purple">📋</view>
+        <text class="feature-name">多模式填报</text>
+        <text class="feature-desc">院校/专业优先</text>
+      </view>
+      <view class="feature-item" bindtap="goFilter">
+        <view class="feature-icon feature-icon-green">🔍</view>
+        <text class="feature-name">条件筛选</text>
+        <text class="feature-desc">地域/属性/学费</text>
+      </view>
+      <view class="feature-item" bindtap="goSimulate">
+        <view class="feature-icon feature-icon-orange">📝</view>
+        <text class="feature-name">模拟填报</text>
+        <text class="feature-desc">电子草稿纸</text>
+      </view>
+    </view>
+
+    <view class="section-title mt-30">数据与测评</view>
+    <view class="tool-grid">
+      <view class="tool-item" bindtap="goDataQuery">
+        <view class="tool-icon">📊</view>
+        <view class="tool-info">
+          <text class="tool-name">数据查询</text>
+          <text class="tool-desc">省控线·招生简章·历年数据</text>
+        </view>
+        <text class="tool-arrow">›</text>
+      </view>
+      <view class="tool-item" bindtap="goAssessment">
+        <view class="tool-icon">🧠</view>
+        <view class="tool-info">
+          <text class="tool-name">霍兰德测评</text>
+          <text class="tool-desc">职业兴趣测试·性格画像·专业匹配</text>
+        </view>
+        <text class="tool-arrow">›</text>
+      </view>
+      <view class="tool-item" bindtap="goMajorDetail">
+        <view class="tool-icon">🎬</view>
+        <view class="tool-info">
+          <text class="tool-name">专业解读</text>
+          <text class="tool-desc">短视频解读·学什么·做什么</text>
+        </view>
+        <text class="tool-arrow">›</text>
+      </view>
+      <view class="tool-item" bindtap="goConsultant">
+        <view class="tool-icon">💬</view>
+        <view class="tool-info">
+          <text class="tool-name">人工咨询</text>
+          <text class="tool-desc">一对一专家指导</text>
+        </view>
+        <text class="tool-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="section-title mt-30">热门院校</view>
+    <view class="hot-schools">
+      <view class="hot-school-item" wx:for="{{hotSchools}}" wx:key="id" bindtap="goSchoolDetail" data-id="{{item.id}}">
+        <view class="hot-school-logo">{{item.logo}}</view>
+        <view class="hot-school-info">
+          <text class="hot-school-name">{{item.name}}</text>
+          <view class="mt-10">
+            <text class="tag tag-blue">{{item.type}}</text>
+            <text class="tag tag-green">{{item.province}}</text>
+          </view>
+        </view>
+        <text class="tool-arrow">›</text>
+      </view>
+    </view>
+  </view>
+</view>

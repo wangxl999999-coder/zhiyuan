@@ -1,0 +1,81 @@
+<view class="page">
+  <view class="container">
+    <view class="sim-header card">
+      <text class="sim-title">模拟填报草稿纸</text>
+      <text class="sim-desc">模拟官方填报界面，可反复修改</text>
+    </view>
+
+    <view class="score-info card" wx:if="{{hasScore}}">
+      <view class="flex-between">
+        <text class="text-bold">{{province}} {{subject}} · {{score}}分</text>
+        <text class="text-gray text-sm">超一本线 {{scoreDiff}} 分</text>
+      </view>
+    </view>
+
+    <view class="draft-paper card">
+      <view class="draft-header">
+        <text class="draft-title">高考志愿草稿</text>
+        <text class="draft-note">共 {{totalSlots}} 个志愿</text>
+      </view>
+
+      <view class="draft-group" wx:for="{{groups}}" wx:key="key">
+        <view class="draft-group-header">
+          <text class="draft-group-name">{{item.label}}</text>
+          <text class="draft-group-count">{{item.schools.length}}/{{item.max}}</text>
+        </view>
+        <view class="draft-slots">
+          <view class="draft-slot {{slot.school ? 'slot-filled' : ''}}" wx:for="{{item.slots}}" wx:for-item="slot" wx:key="index" bindtap="editSlot" data-group="{{item.key}}" data-index="{{slot.index}}">
+            <view wx:if="{{slot.school}}">
+              <text class="slot-num">{{slot.index + 1}}</text>
+              <view class="slot-content">
+                <text class="slot-school">{{slot.school.name}}</text>
+                <text class="slot-major text-sm text-gray">{{slot.major || '未选专业'}}</text>
+              </view>
+              <text class="slot-remove" catchtap="removeSlot" data-group="{{item.key}}" data-index="{{slot.index}}">✕</text>
+            </view>
+            <view wx:else>
+              <text class="slot-num">{{slot.index + 1}}</text>
+              <text class="slot-empty">点击添加志愿</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="action-row">
+      <button class="btn-secondary" bindtap="clearAll" style="flex:1;">清空草稿</button>
+      <button class="btn-primary" bindtap="submitDraft" style="flex:2;">模拟提交</button>
+    </view>
+  </view>
+
+  <view class="picker-modal" wx:if="{{showPicker}}">
+    <view class="picker-mask" bindtap="closePicker"></view>
+    <view class="picker-content">
+      <view class="picker-header">
+        <text class="picker-title">选择院校</text>
+        <text class="picker-close" bindtap="closePicker">✕</text>
+      </view>
+      <view class="picker-search">
+        <input class="picker-search-input" placeholder="搜索院校" value="{{pickerKeyword}}" bindinput="onPickerSearch" />
+      </view>
+      <scroll-view class="picker-list" scroll-y>
+        <view class="picker-item" wx:for="{{pickerSchools}}" wx:key="id" bindtap="selectSchool" data-id="{{item.id}}">
+          <text class="picker-school-logo">{{item.logo}}</text>
+          <view class="picker-school-info">
+            <text class="picker-school-name">{{item.name}}</text>
+            <text class="text-sm text-gray">{{item.type}} · {{item.province}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view class="success-modal" wx:if="{{showSuccess}}">
+    <view class="success-content">
+      <text class="success-icon">✅</text>
+      <text class="success-title">模拟提交成功</text>
+      <text class="success-desc">你的志愿草稿已模拟提交，可以继续修改或前往正式填报</text>
+      <button class="btn-primary mt-30" bindtap="closeSuccess">确定</button>
+    </view>
+  </view>
+</view>

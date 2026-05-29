@@ -1,0 +1,72 @@
+<view class="page">
+  <view class="score-bar" wx:if="{{hasScore}}">
+    <view class="score-bar-inner">
+      <text class="score-bar-label">{{province}} {{subject}} · {{score}}分</text>
+      <text class="score-bar-diff">超一本线 {{scoreDiff}} 分</text>
+    </view>
+    <text class="score-bar-edit" bindtap="goIndex">修改</text>
+  </view>
+
+  <view class="empty-state" wx:if="{{!hasScore}}">
+    <text class="empty-icon">🎯</text>
+    <text class="empty-text">请先在首页输入高考分数</text>
+    <button class="btn-primary" style="width:320rpx;margin-top:30rpx;" bindtap="goIndex">去输入分数</button>
+  </view>
+
+  <view class="container" wx:if="{{hasScore}}">
+    <view class="tab-row">
+      <view class="tab-item {{activeTab === 'rush' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="rush">
+        <text class="tab-text">冲刺</text>
+        <text class="tab-count">{{rush.length}}</text>
+      </view>
+      <view class="tab-item {{activeTab === 'stable' ? 'tab-active tab-stable' : ''}}" bindtap="switchTab" data-tab="stable">
+        <text class="tab-text">稳妥</text>
+        <text class="tab-count">{{stable.length}}</text>
+      </view>
+      <view class="tab-item {{activeTab === 'safe' ? 'tab-active tab-safe' : ''}}" bindtap="switchTab" data-tab="safe">
+        <text class="tab-text">保底</text>
+        <text class="tab-count">{{safe.length}}</text>
+      </view>
+    </view>
+
+    <view class="tab-desc">
+      <text wx:if="{{activeTab === 'rush'}}">💡 冲刺院校：录取概率 15%-44%，大胆一搏</text>
+      <text wx:if="{{activeTab === 'stable'}}">💡 稳妥院校：录取概率 45%-74%，合理匹配</text>
+      <text wx:if="{{activeTab === 'safe'}}">💡 保底院校：录取概率 75%+，确保兜底</text>
+    </view>
+
+    <view class="school-list">
+      <view class="school-card card" wx:for="{{currentList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="flex-between">
+          <view class="flex-row">
+            <text class="school-logo">{{item.logo}}</text>
+            <view class="flex-column">
+              <text class="school-name">{{item.name}}</text>
+              <view class="mt-10">
+                <text class="tag tag-blue">{{item.type}}</text>
+                <text class="tag tag-green">{{item.level}}</text>
+                <text class="tag tag-orange">{{item.province}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="fav-btn" catchtap="toggleFav" data-item="{{item}}">
+            <text>{{item.isFav ? '❤️' : '🤍'}}</text>
+          </view>
+        </view>
+        <view class="prob-section mt-20">
+          <view class="flex-between">
+            <text class="text-sm text-gray">录取概率</text>
+            <text class="text-bold {{item.probability >= 75 ? 'text-success' : item.probability >= 45 ? 'text-primary' : 'text-danger'}}">{{item.probability}}%</text>
+          </view>
+          <view class="probability-bar">
+            <view class="probability-bar-inner {{item.probability >= 75 ? 'bar-green' : item.probability >= 45 ? 'bar-blue' : 'bar-red'}}" style="width: {{item.probability}}%"></view>
+          </view>
+        </view>
+        <view class="school-footer mt-20">
+          <text class="text-xs text-gray">类别：{{item.categories.join('、')}}</text>
+          <text class="text-xs text-gray">学费：{{item.tuition[0]}}-{{item.tuition[1]}}元/年</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
